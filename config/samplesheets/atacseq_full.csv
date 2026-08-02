@@ -1,0 +1,5 @@
+sample,fastq_1,fastq_2,replicate
+kidney_ATAC,data/raw/atac-seq/kidney/ENCSR758IRM/ENCFF958YUR.fastq.gz,data/raw/atac-seq/kidney/ENCSR758IRM/ENCFF504EBV.fastq.gz,1
+kidney_ATAC,data/raw/atac-seq/kidney/ENCSR758IRM/ENCFF802JNF.fastq.gz,data/raw/atac-seq/kidney/ENCSR758IRM/ENCFF576WIS.fastq.gz,2
+liver_ATAC,data/raw/atac-seq/liver/ENCSR032HKE/ENCFF159HYY.fastq.gz,data/raw/atac-seq/liver/ENCSR032HKE/ENCFF911HQX.fastq.gz,1
+liver_ATAC,data/raw/atac-seq/liver/ENCSR032HKE/ENCFF618OJP.fastq.gz,data/raw/atac-seq/liver/ENCSR032HKE/ENCFF863FZP.fastq.gz,2

@@ -1,0 +1,7 @@
+experiment_accession,sample,pipeline,antibody,control
+ENCSR032HKE,liver_ATAC,atacseq,,
+ENCSR758IRM,kidney_ATAC,atacseq,,
+ENCSR075SNV,liver_H3K27ac,chipseq,H3K27ac,liver_input
+ENCSR742WLX,liver_input,chipseq,,
+ENCSR057SHA,kidney_H3K27ac,chipseq,H3K27ac,kidney_input
+ENCSR091DHJ,kidney_input,chipseq,,

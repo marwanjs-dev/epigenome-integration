@@ -94,7 +94,7 @@ def _validate_md5(path: Path, expected_md5: str) -> str:
             f"Expected MD5 is not hexadecimal: {expected_md5!r}"
         ) from error
 
-    observed_md5 = calculate_md5(path)
+    observed_md5 = _calculate_md5(path)
 
     if observed_md5 != normalized_expected:
         raise DataValidationError(
