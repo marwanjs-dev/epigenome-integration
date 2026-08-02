@@ -1,0 +1,17 @@
+https://www.encodeproject.org/files/ENCFF958YUR/@@download/ENCFF958YUR.fastq.gz
+https://www.encodeproject.org/files/ENCFF504EBV/@@download/ENCFF504EBV.fastq.gz
+https://www.encodeproject.org/files/ENCFF802JNF/@@download/ENCFF802JNF.fastq.gz
+https://www.encodeproject.org/files/ENCFF576WIS/@@download/ENCFF576WIS.fastq.gz
+https://www.encodeproject.org/files/ENCFF159HYY/@@download/ENCFF159HYY.fastq.gz
+https://www.encodeproject.org/files/ENCFF911HQX/@@download/ENCFF911HQX.fastq.gz
+https://www.encodeproject.org/files/ENCFF618OJP/@@download/ENCFF618OJP.fastq.gz
+https://www.encodeproject.org/files/ENCFF863FZP/@@download/ENCFF863FZP.fastq.gz
+https://www.encodeproject.org/files/ENCFF002AEU/@@download/ENCFF002AEU.fastq.gz
+https://www.encodeproject.org/files/ENCFF002AEQ/@@download/ENCFF002AEQ.fastq.gz
+https://www.encodeproject.org/files/ENCFF687XUV/@@download/ENCFF687XUV.fastq.gz
+https://www.encodeproject.org/files/ENCFF418QGR/@@download/ENCFF418QGR.fastq.gz
+https://www.encodeproject.org/files/ENCFF641USQ/@@download/ENCFF641USQ.fastq.gz
+https://www.encodeproject.org/files/ENCFF002AQE/@@download/ENCFF002AQE.fastq.gz
+https://www.encodeproject.org/files/ENCFF002AQC/@@download/ENCFF002AQC.fastq.gz
+https://www.encodeproject.org/files/ENCFF002AQD/@@download/ENCFF002AQD.fastq.gz
+https://www.encodeproject.org/files/ENCFF002AQH/@@download/ENCFF002AQH.fastq.gz

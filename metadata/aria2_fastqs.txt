@@ -1,0 +1,85 @@
+https://www.encodeproject.org/files/ENCFF958YUR/@@download/ENCFF958YUR.fastq.gz
+  dir=E:\fields_of_study\bioinformatics\Projects\epigenome-integration\data\raw\atac-seq\kidney\ENCSR758IRM
+  out=ENCFF958YUR.fastq.gz
+  checksum=md5=832b1569ed028a1d3ea47c56097761b9
+
+https://www.encodeproject.org/files/ENCFF504EBV/@@download/ENCFF504EBV.fastq.gz
+  dir=E:\fields_of_study\bioinformatics\Projects\epigenome-integration\data\raw\atac-seq\kidney\ENCSR758IRM
+  out=ENCFF504EBV.fastq.gz
+  checksum=md5=ab247f5de9030612b741ed3d44f254ee
+
+https://www.encodeproject.org/files/ENCFF802JNF/@@download/ENCFF802JNF.fastq.gz
+  dir=E:\fields_of_study\bioinformatics\Projects\epigenome-integration\data\raw\atac-seq\kidney\ENCSR758IRM
+  out=ENCFF802JNF.fastq.gz
+  checksum=md5=d9f27294157b28394958493051e4a6e2
+
+https://www.encodeproject.org/files/ENCFF576WIS/@@download/ENCFF576WIS.fastq.gz
+  dir=E:\fields_of_study\bioinformatics\Projects\epigenome-integration\data\raw\atac-seq\kidney\ENCSR758IRM
+  out=ENCFF576WIS.fastq.gz
+  checksum=md5=c3d8831a2d341fa7b00f248cbed838d0
+
+https://www.encodeproject.org/files/ENCFF159HYY/@@download/ENCFF159HYY.fastq.gz
+  dir=E:\fields_of_study\bioinformatics\Projects\epigenome-integration\data\raw\atac-seq\liver\ENCSR032HKE
+  out=ENCFF159HYY.fastq.gz
+  checksum=md5=76ed07187887f86687fa5d0d26737324
+
+https://www.encodeproject.org/files/ENCFF911HQX/@@download/ENCFF911HQX.fastq.gz
+  dir=E:\fields_of_study\bioinformatics\Projects\epigenome-integration\data\raw\atac-seq\liver\ENCSR032HKE
+  out=ENCFF911HQX.fastq.gz
+  checksum=md5=a9b63a5f1034cb4adeb70515a24fcd76
+
+https://www.encodeproject.org/files/ENCFF618OJP/@@download/ENCFF618OJP.fastq.gz
+  dir=E:\fields_of_study\bioinformatics\Projects\epigenome-integration\data\raw\atac-seq\liver\ENCSR032HKE
+  out=ENCFF618OJP.fastq.gz
+  checksum=md5=952a7bdbbc42cbd0872468063afa5c9a
+
+https://www.encodeproject.org/files/ENCFF863FZP/@@download/ENCFF863FZP.fastq.gz
+  dir=E:\fields_of_study\bioinformatics\Projects\epigenome-integration\data\raw\atac-seq\liver\ENCSR032HKE
+  out=ENCFF863FZP.fastq.gz
+  checksum=md5=cedbc5e2ef2c76d5857775fc753102b8
+
+https://www.encodeproject.org/files/ENCFF002AEU/@@download/ENCFF002AEU.fastq.gz
+  dir=E:\fields_of_study\bioinformatics\Projects\epigenome-integration\data\raw\chip-seq\kidney\ENCSR057SHA
+  out=ENCFF002AEU.fastq.gz
+  checksum=md5=5377136fe74166a46a5c8d63aa3079ee
+
+https://www.encodeproject.org/files/ENCFF002AEQ/@@download/ENCFF002AEQ.fastq.gz
+  dir=E:\fields_of_study\bioinformatics\Projects\epigenome-integration\data\raw\chip-seq\kidney\ENCSR057SHA
+  out=ENCFF002AEQ.fastq.gz
+  checksum=md5=40a8192ed307edaf08d70f0ec01dcd52
+
+https://www.encodeproject.org/files/ENCFF687XUV/@@download/ENCFF687XUV.fastq.gz
+  dir=E:\fields_of_study\bioinformatics\Projects\epigenome-integration\data\raw\chip-seq\liver\ENCSR075SNV
+  out=ENCFF687XUV.fastq.gz
+  checksum=md5=8355ebcaf7fcf5a1a216db86768484d3
+
+https://www.encodeproject.org/files/ENCFF418QGR/@@download/ENCFF418QGR.fastq.gz
+  dir=E:\fields_of_study\bioinformatics\Projects\epigenome-integration\data\raw\chip-seq\liver\ENCSR075SNV
+  out=ENCFF418QGR.fastq.gz
+  checksum=md5=6d94ee7fff6c2db1eac55fc56e4afd09
+
+https://www.encodeproject.org/files/ENCFF641USQ/@@download/ENCFF641USQ.fastq.gz
+  dir=E:\fields_of_study\bioinformatics\Projects\epigenome-integration\data\raw\chip-seq\liver\ENCSR075SNV
+  out=ENCFF641USQ.fastq.gz
+  checksum=md5=407cac691b987bd817886cc9625614fe
+
+https://www.encodeproject.org/files/ENCFF002AQE/@@download/ENCFF002AQE.fastq.gz
+  dir=E:\fields_of_study\bioinformatics\Projects\epigenome-integration\data\raw\chip-seq_control\kidney\ENCSR091DHJ
+  out=ENCFF002AQE.fastq.gz
+  checksum=md5=7c69e7186f3faf9848e446c4710a03c8
+
+https://www.encodeproject.org/files/ENCFF002AQC/@@download/ENCFF002AQC.fastq.gz
+  dir=E:\fields_of_study\bioinformatics\Projects\epigenome-integration\data\raw\chip-seq_control\kidney\ENCSR091DHJ
+  out=ENCFF002AQC.fastq.gz
+  checksum=md5=851ff2d80733f42c68331369c3d0599c
+
+https://www.encodeproject.org/files/ENCFF002AQD/@@download/ENCFF002AQD.fastq.gz
+  dir=E:\fields_of_study\bioinformatics\Projects\epigenome-integration\data\raw\chip-seq_control\liver\ENCSR742WLX
+  out=ENCFF002AQD.fastq.gz
+  checksum=md5=2107d2861d428090b012bd5f97140914
+
+https://www.encodeproject.org/files/ENCFF002AQH/@@download/ENCFF002AQH.fastq.gz
+  dir=E:\fields_of_study\bioinformatics\Projects\epigenome-integration\data\raw\chip-seq_control\liver\ENCSR742WLX
+  out=ENCFF002AQH.fastq.gz
+  checksum=md5=c518eaf4b07a8b075a8a2ddc6859adeb
+

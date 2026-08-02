@@ -1,0 +1,136 @@
+# ============================================================
+# Raw and processed biological data
+# ============================================================
+
+data/raw/
+data/downsampled/
+data/external/
+data/references/
+data/processed/
+
+# Large genomics file formats
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+
+*.bam
+*.bai
+*.sam
+*.cram
+*.crai
+
+*.bigWig
+*.bigwig
+*.bw
+*.bedGraph
+*.bedgraph
+
+*.vcf.gz
+*.bcf
+*.tbi
+
+# Peak and interval files can occasionally be large.
+# Remove these rules later if you decide to track small final BED files.
+*.narrowPeak
+*.broadPeak
+
+
+# ============================================================
+# nf-core / Nextflow
+# ============================================================
+
+work/
+.nextflow/
+.nextflow.log*
+.nextflow.*
+results/
+
+# Nextflow-generated reports at the repository root
+execution_report.html
+execution_timeline.html
+execution_trace.txt
+pipeline_dag.html
+
+
+# ============================================================
+# Python and uv
+# ============================================================
+
+.venv/
+venv/
+env/
+
+__pycache__/
+*.py[cod]
+*$py.class
+
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Do not ignore these:
+# uv.lock
+# pyproject.toml
+# .python-version
+
+
+# ============================================================
+# Testing and static analysis
+# ============================================================
+
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+.mypy_cache/
+.ruff_cache/
+.pytype/
+
+coverage.xml
+junit.xml
+
+
+# ============================================================
+# Jupyter
+# ============================================================
+
+.ipynb_checkpoints/
+
+
+# ============================================================
+# Environment variables and secrets
+# ============================================================
+
+.env
+.env.*
+!.env.example
+
+
+# ============================================================
+# Logs and temporary files
+# ============================================================
+
+*.log
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+tmp/
+temp/
+
+
+# ============================================================
+# Editors and operating systems
+# ============================================================
+
+.vscode/
+.idea/
+
+.DS_Store
+Thumbs.db
+desktop.ini
