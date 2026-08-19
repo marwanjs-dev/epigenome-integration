@@ -2,11 +2,7 @@
 # Raw and processed biological data
 # ============================================================
 
-data/raw/
-data/downsampled/
-data/external/
-data/references/
-data/processed/
+data/
 
 # Large genomics file formats
 *.fastq
@@ -30,27 +26,67 @@ data/processed/
 *.bcf
 *.tbi
 
-# Peak and interval files can occasionally be large.
-# Remove these rules later if you decide to track small final BED files.
 *.narrowPeak
 *.broadPeak
 
+# Reference genomes and aligner indices (configure paths; do not commit copies)
+*.fa
+*.fa.gz
+*.fasta
+*.fasta.gz
+*.fna
+*.gtf
+*.gtf.gz
+*.gff
+*.gff.gz
+*.2bit
+*.amb
+*.ann
+*.bwt
+*.pac
+*.sa
+*.fai
+*.dict
+
+# Additional large signal/intermediate formats
+*.wig
+*.wig.gz
+*.cool
+*.mcool
+*.hic
+
 
 # ============================================================
-# nf-core / Nextflow
+# Pipeline output
+# ============================================================
+
+# Everything under results/ is reproducible from data/ plus the workflow, and
+# runs to tens of gigabytes. The regression tests in tests/test_regression.py
+# read from here when it exists and skip themselves when it does not.
+results/
+reports/
+
+
+# ============================================================
+# nf-core / Nextflow / Snakemake
 # ============================================================
 
 work/
 .nextflow/
 .nextflow.log*
 .nextflow.*
-results/
+.nf-core/
+
+.snakemake/
+logs/
 
 # Nextflow-generated reports at the repository root
 execution_report.html
 execution_timeline.html
 execution_trace.txt
 pipeline_dag.html
+dag.pdf
+report.html
 
 
 # ============================================================
@@ -60,6 +96,7 @@ pipeline_dag.html
 .venv/
 venv/
 env/
+.uv-cache/
 
 __pycache__/
 *.py[cod]
@@ -77,10 +114,26 @@ dist/
 
 
 # ============================================================
+# R and renv
+# ============================================================
+
+renv/library/
+renv/local/
+renv/staging/
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+
+
+# ============================================================
 # Testing and static analysis
 # ============================================================
 
 .pytest_cache/
+.hypothesis/
+.tox/
+.nox/
 .coverage
 .coverage.*
 htmlcov/
@@ -107,6 +160,9 @@ junit.xml
 .env
 .env.*
 !.env.example
+.Renviron
+.Renviron.*
+!.Renviron.example
 
 
 # ============================================================
@@ -134,3 +190,8 @@ temp/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Local profiler and benchmark output
+*.prof
+*.lprof
+profile-results/

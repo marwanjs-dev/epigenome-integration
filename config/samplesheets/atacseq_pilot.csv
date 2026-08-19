@@ -1,0 +1,5 @@
+sample,fastq_1,fastq_2,replicate
+kidney_ATAC,data/downsampled/pilot/atacseq/ENCFF958YUR.fastq.gz,data/downsampled/pilot/atacseq/ENCFF504EBV.fastq.gz,1
+kidney_ATAC,data/downsampled/pilot/atacseq/ENCFF802JNF.fastq.gz,data/downsampled/pilot/atacseq/ENCFF576WIS.fastq.gz,2
+liver_ATAC,data/downsampled/pilot/atacseq/ENCFF159HYY.fastq.gz,data/downsampled/pilot/atacseq/ENCFF911HQX.fastq.gz,1
+liver_ATAC,data/downsampled/pilot/atacseq/ENCFF618OJP.fastq.gz,data/downsampled/pilot/atacseq/ENCFF863FZP.fastq.gz,2

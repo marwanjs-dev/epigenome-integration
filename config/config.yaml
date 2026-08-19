@@ -1,0 +1,149 @@
+# ---------------------------------------------------------------------------
+# epigenome-integration pipeline configuration
+#
+# Analysis parameters live here. File paths live in the Snakefile, so that
+# there is exactly one place to look for each kind of decision.
+# ---------------------------------------------------------------------------
+
+# The comparison every differential test makes.
+# A positive log2 fold change means "higher in `treatment`".
+contrast:
+  reference: liver
+  treatment: kidney
+
+# Reference genome files. These are machine specific; edit them once here.
+reference:
+  genome: GRCm38
+  fasta: "~/references/igenomes/Mus_musculus/Ensembl/GRCm38/Sequence/WholeGenomeFasta/genome.fa"
+  gtf: "~/references/igenomes/Mus_musculus/Ensembl/GRCm38/Annotation/Genes/genes.gtf"
+  gene_bed: "~/references/igenomes/Mus_musculus/Ensembl/GRCm38/Annotation/Genes/genes.bed"
+  bwa_index: "~/references/igenomes/Mus_musculus/Ensembl/GRCm38/Sequence/BWAIndex/version0.6.0/"
+  blacklist: "~/references/blacklists/GRCm38-blacklist.v2.bed"
+  mito_name: MT
+  macs_gsize: 2307679482
+
+# Assays to process. Each key becomes a wildcard in the workflow.
+#
+#   prefix  file-name stem for this assay's differential results
+#   signal  what the differential test measures, used in the summary text
+#   feature_counts  path to the nf-core matrix, relative to its --outdir
+assays:
+  atacseq:
+    pipeline: nf-core/atacseq
+    revision: 2.1.2
+    prefix: atacseq
+    title: ATAC-seq differential accessibility analysis
+    signal: accessibility
+    peak_type: broad_peak
+    feature_counts: bwa/merged_library/macs2/broad_peak/consensus/consensus_peaks.mLb.clN.featureCounts.txt
+  chipseq:
+    pipeline: nf-core/chipseq
+    revision: 2.1.0
+    prefix: h3k27ac
+    title: H3K27ac differential enrichment analysis
+    signal: H3K27ac enrichment
+    mark: H3K27ac
+    peak_type: broad_peak
+    feature_counts: bwa/merged_library/macs3/broad_peak/consensus/H3K27ac/H3K27ac.consensus_peaks.featureCounts.txt
+
+# DESeq2 differential testing.
+differential:
+  padj_threshold: 0.05
+  log2fc_threshold: 1
+  min_count: 10
+  min_samples: 2
+
+# A peak counts as a promoter peak if it overlaps this window around a TSS.
+# The window is oriented by transcription direction, not genomic coordinate.
+promoter:
+  upstream: 500
+  downstream: 1500
+
+# Functional enrichment via the g:Profiler API.
+enrichment:
+  organism: mmusculus
+  sources: ["GO:BP", "GO:MF", "GO:CC", "REAC"]
+  user_threshold: 0.05
+  # Sources and term count used for the summary plots only.
+  plot_sources: ["GO:BP", "REAC"]
+  top_terms: 15
+
+# Signal profiles over the integrated regulatory regions.
+#
+# Windows are centred on the ATAC peak, because the integrated table has one
+# row per ATAC peak and H3K27ac domains are broader than the accessible
+# element they mark. 2 kb either side is wide enough to show the narrow ATAC
+# peak against the broader H3K27ac shoulder without being a claim about where
+# a regulatory element ends.
+signal:
+  upstream: 2000
+  downstream: 2000
+  bin_size: 50
+
+  # Track groups to plot, and the sample order used inside every group. The
+  # heatmap is only readable if all groups list their samples the same way, so
+  # the order lives here rather than being inferred from the mappings below.
+  #
+  # `input` is deliberately absent: the first plot asks whether H3K27ac itself
+  # tracks the differential regions. Add it here for the ChIP-versus-input
+  # control, where an apparent H3K27ac domain that is equally strong in input
+  # is the thing to catch.
+  groups: [atac, h3k27ac]
+  samples: [kidney_rep1, kidney_rep2, liver_rep1, liver_rep2]
+
+  # One entry per computeMatrix run. Promoters are anchored on the transcription
+  # start site because they have a real landmark to align to; distal elements
+  # have none, so they stay anchored on the ATAC peak centre. Mixing the two in
+  # one plot would average a sharp promoter shape against a broad enhancer one.
+  sets:
+    coordinated:
+      region_type: null
+      anchor: peak
+    promoter:
+      region_type: promoter
+      anchor: tss
+    distal:
+      region_type: distal
+      anchor: peak
+
+  # Width of the window averaged for the quantitative summary, centred on the
+  # anchor. 1 kb is narrow enough to be about the element, wide enough to
+  # survive a peak call being slightly off.
+  center_window: 1000
+
+  # Tracks shown in the IGV session, and the genome IGV should load. The input
+  # tracks belong here even though they are not in `groups`: judging whether an
+  # H3K27ac domain is real needs its matching input next to it.
+  igv_genome: mm10
+  igv_groups: [atac, h3k27ac, input]
+
+  # Loci exported per example group for IGV inspection.
+  loci_per_group: 1
+  loci_flank: 5000
+
+  # Replicates stay separate on purpose. Two kidney replicates that agree are
+  # evidence; two that disagree are something we need to see, not average away.
+  atac:
+    kidney_rep1: results/pipelines/atacseq/bwa/merged_library/bigwig/kidney_ATAC_REP1.mLb.clN.bigWig
+    kidney_rep2: results/pipelines/atacseq/bwa/merged_library/bigwig/kidney_ATAC_REP2.mLb.clN.bigWig
+    liver_rep1: results/pipelines/atacseq/bwa/merged_library/bigwig/liver_ATAC_REP1.mLb.clN.bigWig
+    liver_rep2: results/pipelines/atacseq/bwa/merged_library/bigwig/liver_ATAC_REP2.mLb.clN.bigWig
+
+  h3k27ac:
+    kidney_rep1: results/pipelines/chipseq/bwa/merged_library/bigwig/kidney_H3K27ac_REP1.mLb.clN.bigWig
+    kidney_rep2: results/pipelines/chipseq/bwa/merged_library/bigwig/kidney_H3K27ac_REP2.mLb.clN.bigWig
+    liver_rep1: results/pipelines/chipseq/bwa/merged_library/bigwig/liver_H3K27ac_REP1.mLb.clN.bigWig
+    liver_rep2: results/pipelines/chipseq/bwa/merged_library/bigwig/liver_H3K27ac_REP2.mLb.clN.bigWig
+
+  input:
+    kidney_rep1: results/pipelines/chipseq/bwa/merged_library/bigwig/kidney_input_REP1.mLb.clN.bigWig
+    kidney_rep2: results/pipelines/chipseq/bwa/merged_library/bigwig/kidney_input_REP2.mLb.clN.bigWig
+    liver_rep1: results/pipelines/chipseq/bwa/merged_library/bigwig/liver_input_REP1.mLb.clN.bigWig
+    liver_rep2: results/pipelines/chipseq/bwa/merged_library/bigwig/liver_input_REP2.mLb.clN.bigWig
+
+# Compute limits handed to Nextflow.
+resources:
+  max_cpus: 4
+  max_memory: 12.GB
+  max_time: 24.h
+  nextflow_work_dir: "~/nextflow-work/epigenome-integration"

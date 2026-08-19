@@ -1,0 +1,5 @@
+sample,tissue,replicate
+liver_ATAC_REP1,liver,1
+liver_ATAC_REP2,liver,2
+kidney_ATAC_REP1,kidney,1
+kidney_ATAC_REP2,kidney,2

@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          python-version: "3.12"
+
+      - name: Install locked dependencies
+        run: uv sync --locked --group dev
+
+      - name: Validate configuration
+        run: uv run epi preflight --scope config
+
+      - name: Parse the Snakemake workflow
+        run: uv run snakemake --list-rules
+
+      - name: Run tests
+        run: uv run pytest -q

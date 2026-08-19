@@ -1,0 +1,15 @@
+tissue,mark,experiment_accession,status
+kidney,H3K27ac,ENCSR057SHA,existing
+liver,H3K27ac,ENCSR075SNV,existing
+kidney,H3K4me1,ENCSR196ENU,new
+liver,H3K4me1,ENCSR234ISO,new
+kidney,H3K4me2,ENCSR658TDS,new
+liver,H3K4me2,ENCSR344BPJ,new
+kidney,H3K4me3,ENCSR669AQL,new
+liver,H3K4me3,ENCSR433ESG,new
+kidney,H3K27me3,ENCSR399UVI,new
+liver,H3K27me3,ENCSR337XUK,new
+kidney,H3K9me3,ENCSR405TGI,new
+liver,H3K9me3,ENCSR125VVG,new
+kidney,H3K36me3,ENCSR425FLT,new
+liver,H3K36me3,ENCSR670YXP,new

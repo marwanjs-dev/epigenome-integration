@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import re
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 from urllib.parse import urlparse
 
 import pandas as pd
@@ -246,8 +246,10 @@ def _validate_urls(manifest: pd.DataFrame) -> None:
 
 
 def _validate_local_paths(manifest: pd.DataFrame) -> None:
+    # PureWindowsPath treats both "\" and "/" as separators, so the manifest
+    # can be written on Windows and validated anywhere.
     observed_names = manifest["local_path"].map(
-        lambda value: Path(str(value)).name
+        lambda value: PureWindowsPath(str(value)).name
     )
 
     expected_names = (

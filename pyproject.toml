@@ -1,16 +1,45 @@
 [project]
 name = "epigenome-integration"
-version = "0.1.0"
-description = "Add your description here"
+version = "0.2.0"
+description = "Integration of ATAC-seq accessibility with H3K27ac ChIP-seq enrichment in mouse kidney and liver"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = [
-    "pandas>=2.3.3",
-    "pytest>=9.1.1",
-    "requests>=2.34.2",
+    "jsonschema>=4.23",
+    "matplotlib>=3.10",
+    "pandas>=2.2",
+    "pyyaml>=6.0",
+    "requests>=2.32",
+    "scipy>=1.14",
+    "snakemake>=8.0",
 ]
+
+[project.scripts]
+epi = "epi.cli:main"
 
 [dependency-groups]
 dev = [
-    "pytest>=9.1.1",
+    "pytest>=8.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/epi"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "regression: compares against committed result tables; skipped if absent",
+]
+norecursedirs = [
+    ".git",
+    ".venv",
+    ".nextflow",
+    "work",
+    "results",
+    "data",
+    "renv",
 ]

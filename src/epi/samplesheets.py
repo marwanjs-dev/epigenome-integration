@@ -376,20 +376,3 @@ def build_samplesheets(
     chipseq.to_csv(chipseq_path, index=False)
 
     return atacseq_path, chipseq_path
-
-
-def main() -> None:
-    """Generate both samplesheets using the project defaults."""
-
-    atacseq_path, chipseq_path = build_samplesheets(
-        manifest_path=Path("metadata/fastq_manifest.csv"),
-        design_path=Path("config/experiment_design.csv"),
-        output_directory=Path("config/samplesheets"),
-    )
-
-    print(f"Created {atacseq_path}")
-    print(f"Created {chipseq_path}")
-
-
-if __name__ == "__main__":
-    main()

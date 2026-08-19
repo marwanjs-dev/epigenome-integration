@@ -1,23 +1,21 @@
-#!/usr/bin/env python3
-"""
-Create download manifests for raw FASTQ files from selected ENCODE experiments.
+"""Download manifests for the raw FASTQ files of the selected ENCODE experiments.
 
-The script queries only released FASTQ files whose output type is "reads".
-It does not download anything unless --download is supplied.
+Only released FASTQ files whose output type is "reads" are considered, and
+nothing is downloaded unless ``--download`` is given.
 
 Examples
 --------
-Create manifests and print the total download size:
+Write the manifests and print the total download size::
 
-    python scripts/download_encode_fastqs.py
+    python -m epi.encode
 
-Download all files with resume support:
+Download every file, resuming a partial run::
 
-    python scripts/download_encode_fastqs.py --download
+    python -m epi.encode --download
 
-Choose another project directory:
+Work against a different project directory::
 
-    python scripts/download_encode_fastqs.py --root /path/to/project
+    python -m epi.encode --root /path/to/project
 """
 
 from __future__ import annotations
@@ -69,6 +67,22 @@ EXPERIMENTS: dict[str, dict[str, str]] = {
     },
 }
 
+FASTQ_METADATA_FIELDS = [
+    "file_accession",
+    "experiment_accession",
+    "biological_replicates",
+    "technical_replicates",
+    "run_type",
+    "paired_end",
+    "paired_with",
+    "read_length",
+    "file_size_bytes",
+    "md5sum",
+    "download_url",
+    "controlled_by",
+    "file_status",
+]
+
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
@@ -101,6 +115,26 @@ def as_csv_value(value: Any) -> str:
         return ",".join(str(item) for item in value)
     return str(value)
 
+def is_released_raw_fastq(record: dict[str, Any]) -> bool:
+    return (
+        record.get("status") == "released"
+        and record.get("file_format") == "fastq"
+        and record.get("output_type") == "reads"
+    )
+
+
+def is_released_raw_fastq_metadata_row(row: dict[str, str]) -> bool:
+    return (
+        row.get("File format") == "fastq"
+        and row.get("Output type") == "reads"
+        and row.get("File Status") == "released"
+    )
+
+
+def read_encode_metadata(path: Path) -> list[dict[str, str]]:
+    with path.open(newline="", encoding="utf-8") as handle:
+        reader = csv.DictReader(handle, delimiter="\t")
+        return list(reader)
 
 def fetch_fastq_records(
     session: requests.Session,
@@ -123,15 +157,8 @@ def fetch_fastq_records(
 
     records: list[dict[str, Any]] = []
     for record in payload.get("@graph", []):
-        # Keep only raw read files. This second filter protects against
-        # changes in the portal query behavior.
-        if record.get("status") != "released":
-            continue
-        if record.get("file_format") != "fastq":
-            continue
-        if record.get("output_type") != "reads":
-            continue
-        records.append(record)
+        if is_released_raw_fastq(record):
+            records.append(record)
 
     if not records:
         raise RuntimeError(
@@ -211,6 +238,75 @@ def download_file(
                 f"MD5 mismatch for {destination.name}: "
                 f"expected {expected_md5}, observed {observed}"
             )
+
+def normalize_fastq_metadata_row(row: dict[str, str]) -> dict[str, str | int]:
+    return {
+        "file_accession": row["File accession"],
+        "experiment_accession": row["Experiment accession"],
+        "biological_replicates": row.get("Biological replicate(s)", ""),
+        "technical_replicates": row.get("Technical replicate(s)", ""),
+        "run_type": row.get("Run type", ""),
+        "paired_end": row.get("Paired end", ""),
+        "paired_with": row.get("Paired with", ""),
+        "read_length": row.get("Read length", ""),
+        "file_size_bytes": int(row.get("Size") or 0),
+        "md5sum": row.get("md5sum", ""),
+        "download_url": row.get("File download URL", ""),
+        "controlled_by": row.get("Controlled by", ""),
+        "file_status": row.get("File Status", ""),
+    }
+
+
+def extract_fastq_metadata(
+    rows: list[dict[str, str]],
+) -> list[dict[str, str | int]]:
+    fastq_rows = [
+        normalize_fastq_metadata_row(row)
+        for row in rows
+        if is_released_raw_fastq_metadata_row(row)
+    ]
+
+    fastq_rows.sort(
+        key=lambda row: (
+            str(row["experiment_accession"]),
+            str(row["biological_replicates"]),
+            str(row["technical_replicates"]),
+            str(row["paired_end"]),
+            str(row["file_accession"]),
+        )
+    )
+
+    return fastq_rows
+
+def write_fastq_metadata(
+    rows: list[dict[str, str | int]],
+    path: Path,
+) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+
+    with path.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(
+            handle,
+            fieldnames=FASTQ_METADATA_FIELDS,
+            delimiter="\t",
+        )
+        writer.writeheader()
+        writer.writerows(rows)
+
+def extract_fastq_metadata_file(
+    input_path: Path,
+    output_path: Path,
+) -> None:
+    rows = read_encode_metadata(input_path)
+    fastq_rows = extract_fastq_metadata(rows)
+
+    if not fastq_rows:
+        raise RuntimeError(
+            f"No released raw FASTQ records found in {input_path}."
+        )
+
+    write_fastq_metadata(fastq_rows, output_path)
+
 
 
 def main() -> int:

@@ -1,0 +1,10 @@
+sample,fastq_1,fastq_2,replicate,antibody,control,control_replicate
+kidney_H3K27ac,data/downsampled/analysis/chipseq/ENCFF002AEU.fastq.gz,,1,H3K27ac,kidney_input,1
+kidney_H3K27ac,data/downsampled/analysis/chipseq/ENCFF002AEQ.fastq.gz,,2,H3K27ac,kidney_input,2
+kidney_input,data/downsampled/analysis/chipseq/ENCFF002AQE.fastq.gz,,1,,,
+kidney_input,data/downsampled/analysis/chipseq/ENCFF002AQC.fastq.gz,,2,,,
+liver_H3K27ac,data/downsampled/analysis/chipseq/ENCFF687XUV.fastq.gz,,1,H3K27ac,liver_input,1
+liver_H3K27ac,data/downsampled/analysis/chipseq/ENCFF418QGR.fastq.gz,,2,H3K27ac,liver_input,2
+liver_H3K27ac,data/downsampled/analysis/chipseq/ENCFF641USQ.fastq.gz,,2,H3K27ac,liver_input,2
+liver_input,data/downsampled/analysis/chipseq/ENCFF002AQD.fastq.gz,,1,,,
+liver_input,data/downsampled/analysis/chipseq/ENCFF002AQH.fastq.gz,,2,,,

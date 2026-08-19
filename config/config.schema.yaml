@@ -1,0 +1,158 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+$id: https://github.com/marwanjs-dev/epigenome-integration/config/config.schema.yaml
+title: Epigenome integration pipeline configuration
+type: object
+additionalProperties: false
+required:
+  - contrast
+  - reference
+  - assays
+  - differential
+  - promoter
+  - enrichment
+  - signal
+  - resources
+properties:
+  contrast:
+    type: object
+    additionalProperties: false
+    required: [reference, treatment]
+    properties:
+      reference: {type: string, minLength: 1}
+      treatment: {type: string, minLength: 1}
+
+  reference:
+    type: object
+    additionalProperties: false
+    required: [genome, fasta, gtf, gene_bed, bwa_index, blacklist, mito_name, macs_gsize]
+    properties:
+      genome: {type: string, minLength: 1}
+      fasta: {$ref: "#/$defs/path"}
+      gtf: {$ref: "#/$defs/path"}
+      gene_bed: {$ref: "#/$defs/path"}
+      bwa_index: {$ref: "#/$defs/path"}
+      blacklist: {$ref: "#/$defs/path"}
+      mito_name: {type: string, minLength: 1}
+      macs_gsize: {type: integer, minimum: 1}
+
+  assays:
+    type: object
+    minProperties: 2
+    required: [atacseq, chipseq]
+    additionalProperties:
+      type: object
+      additionalProperties: false
+      required: [pipeline, revision, prefix, title, signal, peak_type, feature_counts]
+      properties:
+        pipeline: {type: string, minLength: 1}
+        revision: {type: [string, number]}
+        prefix: {type: string, pattern: "^[A-Za-z0-9_-]+$"}
+        title: {type: string, minLength: 1}
+        signal: {type: string, minLength: 1}
+        mark: {type: string, minLength: 1}
+        peak_type: {type: string, minLength: 1}
+        feature_counts: {$ref: "#/$defs/path"}
+
+  differential:
+    type: object
+    additionalProperties: false
+    required: [padj_threshold, log2fc_threshold, min_count, min_samples]
+    properties:
+      padj_threshold: {type: number, exclusiveMinimum: 0, maximum: 1}
+      log2fc_threshold: {type: number, minimum: 0}
+      min_count: {type: integer, minimum: 0}
+      min_samples: {type: integer, minimum: 1}
+
+  promoter:
+    type: object
+    additionalProperties: false
+    required: [upstream, downstream]
+    properties:
+      upstream: {type: integer, minimum: 0}
+      downstream: {type: integer, minimum: 0}
+
+  enrichment:
+    type: object
+    additionalProperties: false
+    required: [organism, sources, user_threshold, plot_sources, top_terms]
+    properties:
+      organism: {type: string, minLength: 1}
+      sources:
+        type: array
+        minItems: 1
+        uniqueItems: true
+        items: {type: string, minLength: 1}
+      user_threshold: {type: number, exclusiveMinimum: 0, maximum: 1}
+      plot_sources:
+        type: array
+        minItems: 1
+        uniqueItems: true
+        items: {type: string, minLength: 1}
+      top_terms: {type: integer, minimum: 1}
+
+  signal:
+    type: object
+    required:
+      - upstream
+      - downstream
+      - bin_size
+      - groups
+      - samples
+      - sets
+      - center_window
+      - igv_genome
+      - igv_groups
+      - loci_per_group
+      - loci_flank
+      - atac
+      - h3k27ac
+      - input
+    properties:
+      upstream: {type: integer, minimum: 0}
+      downstream: {type: integer, minimum: 0}
+      bin_size: {type: integer, minimum: 1}
+      center_window: {type: integer, minimum: 1}
+      loci_per_group: {type: integer, minimum: 1}
+      loci_flank: {type: integer, minimum: 0}
+      igv_genome: {type: string, minLength: 1}
+      groups: {$ref: "#/$defs/string_list"}
+      samples: {$ref: "#/$defs/string_list"}
+      igv_groups: {$ref: "#/$defs/string_list"}
+      sets:
+        type: object
+        minProperties: 1
+        additionalProperties:
+          type: object
+          additionalProperties: false
+          required: [region_type, anchor]
+          properties:
+            region_type: {type: [string, "null"], enum: [promoter, distal, null]}
+            anchor: {type: string, enum: [peak, tss]}
+      atac: {$ref: "#/$defs/track_map"}
+      h3k27ac: {$ref: "#/$defs/track_map"}
+      input: {$ref: "#/$defs/track_map"}
+    additionalProperties: {$ref: "#/$defs/track_map"}
+
+  resources:
+    type: object
+    additionalProperties: false
+    required: [max_cpus, max_memory, max_time, nextflow_work_dir]
+    properties:
+      max_cpus: {type: integer, minimum: 1}
+      max_memory: {type: string, pattern: "^[0-9]+(?:\\.[0-9]+)?\\.(?:KB|MB|GB|TB)$"}
+      max_time: {type: string, pattern: "^[0-9]+(?:\\.[0-9]+)?\\.(?:s|m|h|d)$"}
+      nextflow_work_dir: {$ref: "#/$defs/path"}
+
+$defs:
+  path:
+    type: string
+    minLength: 1
+  string_list:
+    type: array
+    minItems: 1
+    uniqueItems: true
+    items: {type: string, minLength: 1}
+  track_map:
+    type: object
+    minProperties: 1
+    additionalProperties: {$ref: "#/$defs/path"}

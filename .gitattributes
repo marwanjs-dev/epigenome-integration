@@ -1,0 +1,15 @@
+# Normalise line endings so the same file does not look modified on Windows
+# and on Linux. Without this, every CSV in config/ shows up as changed after
+# a checkout on the other platform.
+
+* text=auto eol=lf
+
+*.png binary
+*.pdf binary
+*.gz  binary
+*.bam binary
+*.bw  binary
+*.bigWig binary
+*.xlsx binary
+*.docx binary
+*.pptx binary
